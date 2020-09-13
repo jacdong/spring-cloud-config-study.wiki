@@ -227,3 +227,39 @@ public class CrossConfig {
 }
 ```
 
+
+```yaml
+#写法一
+#zuul: 
+#  routes:
+#    micro-cloud-eureka-client-user: /user/*
+#写法二
+zuul:
+  routes:
+    client-user:  
+      service-id: micro-cloud-eureka-client-user
+      path: /user/*
+# 这个参数主要是控制是否可以通过zuul 网关，使用微服务名称来进行访问。* 代表所有的微服务都不能通过微服务名称来访问
+#http://localhost:7000/user/getProps
+#http://localhost:7000/micro-cloud-eureka-client-user/getProps 
+  ignored-services:
+  - '*'
+#是否打开敏感信息传递 如cookie，token 之类的信息
+  sensitive-headers:
+  - 
+  
+  #prefix: /micro #注意前面有/,否则调用不通 http://localhost:7000/micro/user/getProps
+  strip-prefix: true #代表是否自动拆解请求中的prefix 如果，设置为false ，那么在调用的微服务配置文件中 servlet.context-path 必须包含/micro/
+
+server: 
+  port: 7000
+  
+  
+
+spring:
+  application:
+    name: micro-cloud-zuul-server
+eureka:
+  client:
+    service-url:
+      defaultZone:  http://localhost:8000/eureka
